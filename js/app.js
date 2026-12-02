@@ -56,36 +56,69 @@ async function carregarVeiculos() {
     }
 }
 
-function cadastrarVeiculo(event) {
+async function cadastrarVeiculo(event) {
     event.preventDefault();
 
     const novoVeiculo = {
-        id: Date.now(),
         placa: document.getElementById("placa").value.trim().toUpperCase(),
         modelo: document.getElementById("modelo").value.trim(),
         motorista: document.getElementById("motorista").value.trim(),
         status: document.getElementById("status").value
     };
 
-    veiculos.push(novoVeiculo);
-    formVeiculo.reset();
-    atualizarTela();
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(novoVeiculo)
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
+
+        const criado = converterIdparaNumber(await response.json());
+        veiculos.push(criado);
+        formVeiculo.reset();
+        atualizarTela();
+    } catch (error) {
+        tratarErro("Erro ao cadastrar veículo", error);
+    }
+    
 }
 
-function alterarStatusVeiculo(id) {
-    const ordemStatus = ["disponivel", "em_transito", "manutencao"];
+async function alterarStatusVeiculo(id) {
+    const ordemStatus = Object.keys(STATUS_OPCOES);
     const veiculo = veiculos.find(v => v.id === id);
 
-    if (veiculo) {
-        const proximoIndice = (ordemStatus.indexOf(veiculo.status) + 1) % ordemStatus.length;
-        veiculo.status = ordemStatus[proximoIndice];
+    if (!veiculo) return;
+
+    const proximoIndice = (ordemStatus.indexOf(veiculo.status) + 1) % ordemStatus.length;
+    const novoStatus = ordemStatus[proximoIndice];
+
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({...veiculo, status: novoStatus})
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
+
+        const atualizado = converterIdparaNumber(await response.json());
+        veiculos = veiculos.map(v => v.id === id ? atualizado : v);
         atualizarTela();
+    } catch (error) {
+        tratarErro("Erro ao alterar status do veículo", error);
     }
 }
 
-function excluirVeiculo(id) {
-    veiculos = veiculos.filter(v => v.id !== id);
-    atualizarTela();
+async function excluirVeiculo(id) {
+    try {
+        const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
+        
+        veiculos = veiculos.filter(v => v.id !== id);
+        atualizarTela();
+    } catch (error) {
+        tratarErro("Erro ao excluir veículo", error);
+    }
 }
 
 function renderizarVeiculos() {
