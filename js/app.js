@@ -28,6 +28,11 @@ formVeiculo.addEventListener("submit", cadastrarVeiculo);
 formEntrega.addEventListener("submit", cadastrarEntrega);
 inputBusca.addEventListener("input", renderizarVeiculos);
 
+function tratarErro(mensagem, error) {
+    console.error(mensagem, error);
+    alert(mensagem);
+}
+
 // Funções envolvendo veículos
 function cadastrarVeiculo(event) {
     event.preventDefault();
