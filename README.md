@@ -51,8 +51,12 @@ Os dados são armazenados nos arrays `veiculos` e `entregas`.
 
 As principais funções são:
 
+
 | Função | O que faz |
 |---|---|
+`tratarErro` | Lida com erros e mostra para o usuário qual foi o erro |
+`converterIdparaNumber` | Converte o Id fornecido pelo MockAPI (String) para<br>Number para adequação ao projeto |
+`rotuloStatus` | Marca os status possíveis para os veículos |
 | `cadastrarVeiculo()` | Cria e adiciona um novo veículo |
 | `alterarStatusVeiculo(id)` | Avança o status de um veículo |
 | `excluirVeiculo(id)` | Remove um veículo pelo identificador |
