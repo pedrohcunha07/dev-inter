@@ -126,9 +126,9 @@ function renderizarVeiculos() {
     const termo = inputBusca.value.toLowerCase();
 
     const filtrados = veiculos.filter(v =>
-        v.placa.toLowerCase().includes(termo) ||
-        v.modelo.toLowerCase().includes(termo) ||
-        v.motorista.toLowerCase().includes(termo)
+        (v.placa || "").toLowerCase().includes(termo) ||
+        (v.modelo || "").toLowerCase().includes(termo) ||
+        (v.motorista || "").toLowerCase().includes(termo)
     );
 
     filtrados.forEach(veiculo => {
@@ -244,4 +244,7 @@ function atualizarTela() {
     atualizarKPIs();
 }
 
-atualizarTela();
+carregarVeiculos();
+
+// Monitoramento em Tempo Real (opcional opr conta do uso da versão gratuita do MockAPI)
+// setInterval(carregarVeiculos, 30000); // Atualiza a cada 30 segundos
