@@ -12,6 +12,8 @@ Aplicação web para cadastrar veículos, registrar entregas e acompanhar inform
 - **JavaScript**: busca da base de dados, interações e atualização da interface.
 - **MockAPI**: base de dados utilizada para a geração dos veículos disponíveis na frota
 
+Foi utilizada uma estrutura com KPIs para simular a medição de dados do sistema, oferencendo informações reais sobre cada dado provido
+
 ## Funcionalidades
 
 ### Veículos
