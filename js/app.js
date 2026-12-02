@@ -1,14 +1,20 @@
-// Banco de dados inicial simulados
-let veiculos = [
-    {id: 1, placa: "BRA-2E19", modelo: "Volvo FH 540", motorista: "João Pereira", status: "em_transito"},
-    {id: 2, placa: 'JKL-8840', modelo: 'VW Delivery 11.180', motorista: 'Mariana Costa', status: 'disponivel'},
-    {id: 3, placa: 'XYZ-4012', modelo: 'Mercedes Sprinter', motorista: 'Roberto Alves', status: 'manutencao'}
-];
+// Banco de dados fornecidos pela API no MockAPI
+const API_URL = "https://6b103166c997849d0c518acb.mockapi.io/frota-logistica/veiculo";
+
+let veiculos = []
 
 let entregas = [
     {id: 101, veiculoId: 1, destino: 'São Paulo/SP', valor_carga: 48500.00, prazo: '2026-12-15'},
     {id: 102, veiculoId: 2, destino: 'Goiânia/GO', valor_carga: 12300.50, prazo: '2026-12-12'}
 ];
+
+const STATUS_OPCOES = {
+    disponivel: "Disponível",
+    em_transito: "Em Trânsito",
+    manutencao: "Manutenção"
+};
+
+// DOM
 
 const formVeiculo = document.getElementById('form-veiculo');
 const formEntrega = document.getElementById('form-entrega');
