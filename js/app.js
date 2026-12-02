@@ -38,7 +38,24 @@ function converterIdparaNumber(veiculo) {
     return {...veiculo, id: Number(veiculo.id)};
 }
 
+function rotuloStatus(status) {
+    return STATUS_OPCOES[status] ?? status;
+}
+
 // Funções envolvendo veículos
+
+async function carregarVeiculos() {
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
+        const data = await response.json();
+        veiculos = data.map(converterIdparaNumber);
+        atualizarTela();
+    } catch (error) {
+        tratarErro("Erro ao carregar veículos", error);
+    }
+}
+
 function cadastrarVeiculo(event) {
     event.preventDefault();
 
