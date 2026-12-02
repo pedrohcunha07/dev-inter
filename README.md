@@ -9,7 +9,8 @@ Aplicação web para cadastrar veículos, registrar entregas e acompanhar inform
 ## Stack Utilizada Permitida pelo Professor Gilberto Hiragi
 - **HTML**: estrutura da página, formulários e áreas de conteúdo.
 - **CSS**: layout, cores, cartões, formulários e responsividade.
-- **JavaScript**: armazenamento em memória, interações e atualização da interface.
+- **JavaScript**: busca da base de dados, interações e atualização da interface.
+- **MockAPI**: base de dados utilizada para a geração dos veículos disponíveis na frota
 
 ## Funcionalidades
 
