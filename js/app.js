@@ -33,6 +33,11 @@ function tratarErro(mensagem, error) {
     alert(mensagem);
 }
 
+// converter o id de mockapi (string) para number
+function converterIdparaNumber(veiculo) {
+    return {...veiculo, id: Number(veiculo.id)};
+}
+
 // Funções envolvendo veículos
 function cadastrarVeiculo(event) {
     event.preventDefault();
