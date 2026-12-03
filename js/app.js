@@ -34,8 +34,10 @@ function tratarErro(mensagem, error) {
 }
 
 // converter o id de mockapi (string) para number
-function converterIdparaNumber(veiculo) {
-    return {...veiculo, id: Number(veiculo.id)};
+// marca status quando o card é iniciado automáticamente
+function normalizarVeiculo(veiculo) {
+    const statusValido = Object.keys(STATUS_OPCOES).includes(veiculo.status);
+    return {...veiculo, id: Number(veiculo.id), status: statusValido ? veiculo.status : "disponivel"};
 }
 
 function rotuloStatus(status) {
@@ -49,7 +51,7 @@ async function carregarVeiculos() {
         const response = await fetch(API_URL);
         if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
         const data = await response.json();
-        veiculos = data.map(converterIdparaNumber);
+        veiculos = data.map(normalizarVeiculo);
         atualizarTela();
     } catch (error) {
         tratarErro("Erro ao carregar veículos", error);
@@ -74,7 +76,7 @@ async function cadastrarVeiculo(event) {
         });
         if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
 
-        const criado = converterIdparaNumber(await response.json());
+        const criado = normalizarVeiculo(await response.json());
         veiculos.push(criado);
         formVeiculo.reset();
         atualizarTela();
@@ -101,7 +103,7 @@ async function alterarStatusVeiculo(id) {
         });
         if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
 
-        const atualizado = converterIdparaNumber(await response.json());
+        const atualizado = normalizarVeiculo(await response.json());
         veiculos = veiculos.map(v => v.id === id ? atualizado : v);
         atualizarTela();
     } catch (error) {
@@ -145,7 +147,7 @@ function renderizarVeiculos() {
 
     card.innerHTML = `
         <div>
-            <span class="badge-status">${veiculo.status}</span>
+            <span class="badge-status">${rotuloStatus(veiculo.status)}</span>
             <h3>${veiculo.placa} — ${veiculo.modelo}</h3>
             <p><strong>Motorista:</strong> ${veiculo.motorista}</p>
         </div>
@@ -166,7 +168,7 @@ function atualizarSelectVeiculos() {
     veiculos.forEach(veiculo => {
         const option = document.createElement('option');
         option.value = veiculo.id;
-        option.textContent = `${veiculo.placa} - ${veiculo.modelo} (${veiculo.status})`;
+        option.textContent = `${veiculo.placa} - ${veiculo.modelo} (${rotuloStatus(veiculo.status)})`;
         selectVeiculoEntrega.appendChild(option);
     });
 }
