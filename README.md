@@ -8,7 +8,7 @@ Aplicação web para cadastrar veículos, registrar entregas e acompanhar inform
 - Isaque Ribeiro dos Santos - a definir
 - João Vitor Bernardes - Responsável pelo FrontEnd HTML/CSS
 - José Orlando Vieira Xavier - a definir
-- Pedro Henrique Silva da Cunha Responsável pelo BackEnd em JavaScript
+- Pedro Henrique Silva da Cunha - Responsável pelo BackEnd em JavaScript
 
 ## Stack Utilizada Permitida pelo Professor Gilberto Hiragi
 - **HTML**: estrutura da página, formulários e áreas de conteúdo.
