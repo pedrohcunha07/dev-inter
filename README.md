@@ -86,6 +86,8 @@ Alteração: padrão de placas e nomes foram mudados para um padrão estrangeiro
 
 status gerado de forma automática aparece como status [número de criação no array] e.g, status 1. Mas no geral ele é um card de veículo disponível que pode ser mudado ao clincar no botão mudar status. Não foi possível fazer a alteração automática na hora da ciração por limitações da versão gratuita utilizada do Mock API
 
+a realizar (03/12/2026) -> conexão do endpoint entregas com a api para a integração automatizada da mesma forma que é com o veiculos
+
 ## Apresentação em slides no link abaixo:
 
 
