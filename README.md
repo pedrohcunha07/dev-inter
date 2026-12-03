@@ -1,4 +1,4 @@
-a realizar (03/12/2026) -> conexão do endpoint entregas com a api para a integração automatizada da mesma forma que é com o veiculos e realizar alteração das funções envolvendo entregas
+a realizar (03/12/2026) -> conexão do endpoint entregas com a api para a integração automatizada da mesma forma que é com o veiculos e realizar alteração das funções envolvendo entregas (card das entregas pré programadas e fazer a alteração do card de entrega quando fazer o cadastro de entrega para "Em transito"
 
 # Projeto Integrador da Disciplina de Desenvolvimento de Interfaces
 ## Tema: Controle de Frota Logística
