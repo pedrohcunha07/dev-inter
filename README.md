@@ -1,11 +1,13 @@
+a realizar (03/12/2026) -> conexão do endpoint entregas com a api para a integração automatizada da mesma forma que é com o veiculos
+
 # Projeto Integrador da Disciplina de Desenvolvimento de Interfaces
 ## Tema: Controle de Frota Logística
 Aplicação web para cadastrar veículos, registrar entregas e acompanhar informações básicas da frota. O projeto foi desenvolvido como parte do Projeto Integrador da disciplina de Desenvolvimento de Interfaces (UniCEUB).
 
 ## Desenvolvedores
-- João Vitor Bernardes
-- José Orlando Vieira Xavier
-- Pedro Henrique Silva da Cunha
+- João Vitor Bernardes - Responsável pelo FrontEnd HTML/CSS
+- José Orlando Vieira Xavier - a definir
+- Pedro Henrique Silva da Cunha Responsável pelo BackEnd em JavaScript
 
 ## Stack Utilizada Permitida pelo Professor Gilberto Hiragi
 - **HTML**: estrutura da página, formulários e áreas de conteúdo.
@@ -84,7 +86,6 @@ Os dados são simulados e mantidos apenas enquanto a página permanece aberta. A
 
 Alteração: padrão de placas e nomes foram mudados para um padrão estrangeiro quando gerados de forma automática pelo mock api para não haver a criação de um banco de dados manual, sendo gerado automaticamente. Os cards no padrão brasileiro são gerados de forma manual.
 
-status gerado de forma automática aparece como status [número de criação no array] e.g, status 1. Mas no geral ele é um card de veículo disponível que pode ser mudado ao clincar no botão mudar status. Não foi possível fazer a alteração automática na hora da ciração por limitações da versão gratuita utilizada do Mock API
 
 ## Apresentação em slides no link abaixo:
 
