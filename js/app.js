@@ -3,7 +3,7 @@ const API_VEIC_URL = "https://6b103166c997849d0c518acb.mockapi.io/frota-logistic
 const API_ENTR_URL = "https://6b103166c997849d0c518acb.mockapi.io/frota-logistica/entregas";
 let veiculos = []
 
-let entregas = [];
+let entregas = []
 
 const STATUS_OPCOES = {
     disponivel: "Disponível",
