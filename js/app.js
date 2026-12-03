@@ -1,12 +1,9 @@
 // Banco de dados fornecidos pela API no MockAPI
-const API_URL = "https://6b103166c997849d0c518acb.mockapi.io/frota-logistica/veiculo";
-
+const API_VEIC_URL = "https://6b103166c997849d0c518acb.mockapi.io/frota-logistica/veiculo";
+const API_ENTR_URL = "https://6b103166c997849d0c518acb.mockapi.io/frota-logistica/entregas";
 let veiculos = []
 
-let entregas = [
-    {id: 101, veiculoId: 1, destino: 'São Paulo/SP', valor_carga: 48500.00, prazo: '2026-12-15'},
-    {id: 102, veiculoId: 2, destino: 'Goiânia/GO', valor_carga: 12300.50, prazo: '2026-12-12'}
-];
+let entregas = [];
 
 const STATUS_OPCOES = {
     disponivel: "Disponível",
@@ -40,6 +37,10 @@ function normalizarVeiculo(veiculo) {
     return {...veiculo, id: Number(veiculo.id), status: statusValido ? veiculo.status : "disponivel"};
 }
 
+function normalizarEntrega(entrega) {
+    return {...entrega, id: Number(entrega.id), veiculoId: Number(entrega.veiculoId)};
+}
+
 function rotuloStatus(status) {
     return STATUS_OPCOES[status] ?? status;
 }
@@ -48,7 +49,7 @@ function rotuloStatus(status) {
 
 async function carregarVeiculos() {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_VEIC_URL);
         if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
         const data = await response.json();
         veiculos = data.map(normalizarVeiculo);
@@ -69,7 +70,7 @@ async function cadastrarVeiculo(event) {
     };
 
     try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(API_VEIC_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(novoVeiculo)
@@ -96,7 +97,7 @@ async function alterarStatusVeiculo(id) {
     const novoStatus = ordemStatus[proximoIndice];
 
     try {
-        const response = await fetch(`${API_URL}/${id}`, {
+        const response = await fetch(`${API_VEIC_URL}/${id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({...veiculo, status: novoStatus})
@@ -113,7 +114,7 @@ async function alterarStatusVeiculo(id) {
 
 async function excluirVeiculo(id) {
     try {
-        const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        const response = await fetch(`${API_VEIC_URL}/${id}`, { method: "DELETE" });
         if (!response.ok) throw new Error(`HTTP ${response.statusText}`);
         
         veiculos = veiculos.filter(v => v.id !== id);
