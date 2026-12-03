@@ -5,6 +5,7 @@ a realizar (03/12/2026) -> conexão do endpoint entregas com a api para a integr
 Aplicação web para cadastrar veículos, registrar entregas e acompanhar informações básicas da frota. O projeto foi desenvolvido como parte do Projeto Integrador da disciplina de Desenvolvimento de Interfaces (UniCEUB).
 
 ## Desenvolvedores
+- Isaque Ribeiro dos Santos - a definir
 - João Vitor Bernardes - Responsável pelo FrontEnd HTML/CSS
 - José Orlando Vieira Xavier - a definir
 - Pedro Henrique Silva da Cunha Responsável pelo BackEnd em JavaScript
